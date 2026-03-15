@@ -1,0 +1,36 @@
+---
+import styles from './ConceptSection.module.scss';
+
+interface Props {
+	section: {
+		kicker: string;
+		title: string;
+		body: string;
+		points: string[];
+	};
+}
+
+const { section } = Astro.props;
+---
+
+<section id="concept" class:list={['section-anchor-offset', styles.section]}>
+	<div class={styles.shell}>
+		<div class={styles.intro}>
+			<p class="eyebrow" data-reveal>{section.kicker}</p>
+			<h2 class="section-title" data-reveal>{section.title}</h2>
+		</div>
+		<div class={styles.detail}>
+			<p class="section-copy" data-reveal>{section.body}</p>
+			<ul class={styles.points}>
+				{
+					section.points.map((point, index) => (
+						<li data-reveal>
+							<span>{`0${index + 1}`}</span>
+							<p>{point}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>

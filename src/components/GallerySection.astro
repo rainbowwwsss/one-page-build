@@ -1,0 +1,43 @@
+---
+import styles from './GallerySection.module.scss';
+import type { MediaItem } from '../content/game';
+
+interface Props {
+	section: {
+		kicker: string;
+		title: string;
+		body: string;
+	};
+	items: MediaItem[];
+}
+
+const { section, items } = Astro.props;
+---
+
+<section id="gallery" class:list={['section-anchor-offset', styles.section]}>
+	<div class={styles.shell}>
+		<div class={styles.header}>
+			<p class="eyebrow" data-reveal>{section.kicker}</p>
+			<h2 class="section-title" data-reveal>{section.title}</h2>
+			<p class="section-copy" data-reveal>{section.body}</p>
+		</div>
+		<div class={styles.rail}>
+			{
+				items.map((item) => (
+					<article class={styles.card} style={`--panel-gradient:${item.gradient};`} data-reveal data-drift>
+						<div class={styles.preview} aria-hidden="true">
+							<div class={styles.previewFrame}>
+								<div class={styles.previewLine}></div>
+								<div class={styles.previewTag}>{item.label}</div>
+							</div>
+						</div>
+						<div class={styles.cardBody}>
+							<h3>{item.title}</h3>
+							<p>{item.description}</p>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

@@ -1,0 +1,40 @@
+---
+import ConceptSection from '../components/ConceptSection.astro';
+import FeaturesSection from '../components/FeaturesSection.astro';
+import FinalCtaSection from '../components/FinalCtaSection.astro';
+import GallerySection from '../components/GallerySection.astro';
+import HeroSection from '../components/HeroSection.astro';
+import Layout from '../layouts/Layout.astro';
+import MotionController from '../components/MotionController';
+import SectionNav from '../components/SectionNav';
+import SignalSection from '../components/SignalSection.astro';
+import { gameContent, sectionLinks } from '../content/game';
+---
+
+<Layout
+	title={gameContent.siteMeta.title}
+	description={gameContent.siteMeta.description}
+	themeColor={gameContent.siteMeta.themeColor}
+>
+	<SectionNav client:load items={sectionLinks} />
+	<MotionController client:load />
+	<main class="page-shell">
+		<HeroSection hero={gameContent.hero} projectInfo={gameContent.projectInfo} />
+		<ConceptSection section={gameContent.sections.concept} />
+		<FeaturesSection section={gameContent.sections.features} items={gameContent.features} />
+		<GallerySection section={gameContent.sections.gallery} items={gameContent.media} />
+		<SignalSection
+			section={gameContent.sections.signal}
+			projectInfo={gameContent.projectInfo}
+			links={gameContent.links}
+		/>
+		<FinalCtaSection
+			section={gameContent.sections.finalCta}
+			links={{
+				contact: gameContent.links.contact,
+				trailer: gameContent.links.trailer,
+				wishlist: gameContent.links.wishlist,
+			}}
+		/>
+	</main>
+</Layout>

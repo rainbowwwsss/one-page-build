@@ -1,0 +1,63 @@
+---
+import styles from './HeroSection.module.scss';
+import type { CtaLink } from '../content/game';
+
+interface Props {
+	hero: {
+		eyebrow: string;
+		gameName: string;
+		tagline: string;
+		summary: string;
+		primaryCta: CtaLink;
+		secondaryCta: CtaLink;
+	};
+	projectInfo: {
+		status: string;
+		platforms: string[];
+		releaseWindow: string;
+	};
+}
+
+const { hero, projectInfo } = Astro.props;
+---
+
+<section id="hero" class:list={['section-anchor-offset', styles.hero]}>
+	<div class={styles.shell}>
+		<div class={styles.copy}>
+			<p class:list={['eyebrow', styles.eyebrow]} data-reveal>{hero.eyebrow}</p>
+			<h1 class={styles.title} data-reveal>{hero.gameName}</h1>
+			<p class={styles.tagline} data-reveal>{hero.tagline}</p>
+			<p class="section-copy" data-reveal>{hero.summary}</p>
+			<div class="button-row" data-reveal>
+				<a class="button" data-variant="primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
+				<a class="button" data-variant="ghost" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+			</div>
+		</div>
+		<div class={styles.visual} data-drift>
+			<div class={styles.glow} data-hero-glow aria-hidden="true"></div>
+			<div class={styles.grid} aria-hidden="true"></div>
+			<div class={styles.panel} data-reveal>
+				<div class={styles.panelTop}>
+					<span class={styles.signal}>RUNNER PATH / OPEN</span>
+					<span class={styles.code}>SECTOR A-17</span>
+				</div>
+				<div class={styles.mass}></div>
+				<div class={styles.slice}></div>
+				<div class={styles.metrics}>
+					<div>
+						<span>STATUS</span>
+						<strong>{projectInfo.status}</strong>
+					</div>
+					<div>
+						<span>PLATFORMS</span>
+						<strong>{projectInfo.platforms.join(' / ')}</strong>
+					</div>
+					<div>
+						<span>WINDOW</span>
+						<strong>{projectInfo.releaseWindow}</strong>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

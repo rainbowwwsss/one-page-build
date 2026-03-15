@@ -1,0 +1,20 @@
+:root {
+	--bg: #f6f7fb;
+	--bg-strong: #ffffff;
+	--bg-panel: rgba(255, 255, 255, 0.78);
+	--ink: #0f1726;
+	--ink-soft: rgba(15, 23, 38, 0.72);
+	--ink-muted: rgba(15, 23, 38, 0.48);
+	--signal: #f54035;
+	--signal-soft: rgba(245, 64, 53, 0.12);
+	--line: rgba(15, 23, 38, 0.12);
+	--line-strong: rgba(15, 23, 38, 0.2);
+	--shadow: 0 24px 80px rgba(20, 31, 53, 0.08);
+	--shadow-sharp: 0 18px 40px rgba(15, 23, 38, 0.08);
+	--radius-xl: 2rem;
+	--radius-lg: 1.4rem;
+	--radius-md: 0.9rem;
+	--container: min(1180px, calc(100vw - 3rem));
+	--font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+	--font-body: 'Manrope', 'Segoe UI', sans-serif;
+}

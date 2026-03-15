@@ -1,0 +1,64 @@
+---
+import styles from './SignalSection.module.scss';
+import type { CtaLink } from '../content/game';
+
+interface Props {
+	section: {
+		kicker: string;
+		title: string;
+		body: string;
+	};
+	projectInfo: {
+		status: string;
+		platforms: string[];
+		releaseWindow: string;
+		stack: string[];
+		note: string;
+	};
+	links: {
+		wishlist: CtaLink;
+		trailer: CtaLink;
+		community: CtaLink;
+		contact: CtaLink;
+	};
+}
+
+const { section, projectInfo, links } = Astro.props;
+---
+
+<section id="signal" class:list={['section-anchor-offset', styles.section]}>
+	<div class={styles.shell}>
+		<div class={styles.header}>
+			<p class="eyebrow" data-reveal>{section.kicker}</p>
+			<h2 class="section-title" data-reveal>{section.title}</h2>
+			<p class="section-copy" data-reveal>{section.body}</p>
+		</div>
+		<div class="metric-grid">
+			<article class={styles.metric} data-reveal>
+				<span>STATUS</span>
+				<strong>{projectInfo.status}</strong>
+			</article>
+			<article class={styles.metric} data-reveal>
+				<span>PLATFORMS</span>
+				<strong>{projectInfo.platforms.join(' / ')}</strong>
+			</article>
+			<article class={styles.metric} data-reveal>
+				<span>STACK</span>
+				<strong>{projectInfo.stack.join(' / ')}</strong>
+			</article>
+		</div>
+		<div class={styles.panel} data-reveal>
+			<div class={styles.panelHeader}>
+				<strong>工程说明</strong>
+				<span>{projectInfo.releaseWindow}</span>
+			</div>
+			<p>{projectInfo.note}</p>
+			<div class={styles.links}>
+				<a href={links.wishlist.href}>{links.wishlist.label}</a>
+				<a href={links.trailer.href}>{links.trailer.label}</a>
+				<a href={links.community.href}>{links.community.label}</a>
+				<a href={links.contact.href} target="_blank" rel="noreferrer">{links.contact.label}</a>
+			</div>
+		</div>
+	</div>
+</section>

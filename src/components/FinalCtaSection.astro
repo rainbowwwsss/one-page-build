@@ -1,0 +1,39 @@
+---
+import styles from './FinalCtaSection.module.scss';
+import type { CtaLink } from '../content/game';
+
+interface Props {
+	section: {
+		kicker: string;
+		title: string;
+		body: string;
+	};
+	links: {
+		contact: CtaLink;
+		trailer: CtaLink;
+		wishlist: CtaLink;
+	};
+}
+
+const { section, links } = Astro.props;
+---
+
+<section id="final-cta" class:list={['section-anchor-offset', styles.section]}>
+	<div class={styles.shell} data-reveal>
+		<div class={styles.copy}>
+			<p class="eyebrow">{section.kicker}</p>
+			<h2 class="section-title">{section.title}</h2>
+			<p class="section-copy">{section.body}</p>
+		</div>
+		<div class={styles.panel}>
+			<a class="button" data-variant="primary" href={links.contact.href} target="_blank" rel="noreferrer">
+				发送合作意向
+			</a>
+			<a class="button" data-variant="ghost" href={links.trailer.href}>{links.trailer.label}</a>
+			<a class="button" data-variant="ghost" href={links.wishlist.href}>{links.wishlist.label}</a>
+			<p class={styles.note}>
+				建议下一步直接替换 [src/content/game.ts] 中的项目名、CTA、联系方式和场景文案，再补正式视觉素材。
+			</p>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,39 @@
+---
+import styles from './FeaturesSection.module.scss';
+import type { FeatureItem } from '../content/game';
+
+interface Props {
+	section: {
+		kicker: string;
+		title: string;
+		body: string;
+	};
+	items: FeatureItem[];
+}
+
+const { section, items } = Astro.props;
+---
+
+<section id="features" class:list={['section-anchor-offset', styles.section]}>
+	<div class={styles.shell}>
+		<div class={styles.header}>
+			<p class="eyebrow" data-reveal>{section.kicker}</p>
+			<h2 class="section-title" data-reveal>{section.title}</h2>
+			<p class="section-copy" data-reveal>{section.body}</p>
+		</div>
+		<div class={styles.cards}>
+			{
+				items.map((item) => (
+					<article class={styles.card} data-reveal>
+						<div class={styles.cardTop}>
+							<span class={styles.index}>{item.index}</span>
+							<span class={styles.signal}>{item.signal}</span>
+						</div>
+						<h3>{item.title}</h3>
+						<p>{item.description}</p>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
